@@ -1,0 +1,5 @@
+# Tokens
+We will outline the way in which tokens will be used in our app bellow. To start with we have made the decision that our app will function as an escrow to broker the transaction between the users. The detailed function of a transaction can be found bellow:  
+1. Upon creation of a favor the app will check that the user has sufficient funds in his account. If the user has sufficient funds the tokens will be moved from his account into the favor. The favor is acting as an escrow account. This means that the funds will be frozen in the account until the favor is either confirmed or denied. A user cannot create more favors than what he is able to pay for since he needs to has sufficient funds to transfer into the favor.
+2. Once the favor is create it will hold the funds.
+3. After the transaction is over the creator can confirm that the transaction happened. In that case the fund will be released to the person having done the favor.
