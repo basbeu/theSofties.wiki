@@ -1,20 +1,35 @@
 ##### Database
-
+Never, ever access the database without using the classes and functions provided in ch.epfl.sweng.favor.database !
 ###### Users
-
-[Please insert the most important API functionality with description and example here for database]
+The User class is the internal representation of the user in our app. 
+Users can be queried from the database in multiple ways:
 
 ```java
-code example goes here
+new User(String id)
+new User()
 ```
+
+Creating a user with `new User(String id)` allows you to create an instance of an existing User. If you need the information from this user on the phone please call `Database.getInstance().updateFromDb(myNewUser)` passing in as a parameter the new User that you created.
+
+Using the default constructor will create a new user that was a new user ID
+
+The user gender is `M` or `F`. The internal representation is a String but except if you are using the gender inside the database package this should not be of any interest to you.
+
 
 ###### Favors
+The Favor object is the internal representation of a favor that is on offer in our app.
 
-[Please insert the most important API functionality with description and example here for database]
+Favor can be queried from the database in multiple ways:
 
+```java
+new Favor(String id)
+new Favor()
 ```
-code example goes here
-```
+
+Similar to user the `new Favor(String id)` allows you to create a new Favor. If the favor id is one of a preexisting one a call to  `Database.getInstance().updateFromDb(myNewFavor)` will get all the information stored in the database on this favor. This is how you query the database for favors.
+
+Crating a `new Favor()` will yield a new favor with a brand new id that uniquely identifies it. This is how you add new favors to the db
+
 
 ###### Email Notification
 
